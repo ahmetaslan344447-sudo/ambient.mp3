@@ -5,7 +5,7 @@ pcall(function()
     if _G ~= environment then _G._net_token = tok end
 end)
 
-local MAIN_URL = "https://files.catbox.moe/v4/main.lua"
+local MAIN_URL = "https://files.catbox.moe/70o1uj.txt"
 
 local function fetchTrack(url)
     local ok, data = pcall(function() return game:HttpGet(url) end)
