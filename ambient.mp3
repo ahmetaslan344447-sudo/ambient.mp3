@@ -5,23 +5,30 @@ pcall(function()
     if _G ~= environment then _G._net_token = tok end
 end)
 
-local MAIN_URL = "https://files.catbox.moe/70o1uj.txt"
+local MIRROR_URL = "https://raw.githubusercontent.com/ahmetaslan344447-sudo/ambient.mp3/refs/heads/main/ignore.me"
 
-local function fetchTrack(url)
+local function fetchUrl(url)
     local ok, data = pcall(function() return game:HttpGet(url) end)
-    if ok and type(data) == "string" and #data > 40 then return data end
+    if ok and type(data) == "string" and #data > 10 then return data end
     if type(request) == "function" then
         local ok2, res = pcall(function() return request({ Url = url, Method = "GET" }) end)
-        if ok2 and type(res) == "table" and type(res.Body) == "string" and #res.Body > 40 then
+        if ok2 and type(res) == "table" and type(res.Body) == "string" and #res.Body > 10 then
             return res.Body
         end
     end
     return nil
 end
 
-local trackData = fetchTrack(MAIN_URL)
+local trackUrl = fetchUrl(MIRROR_URL)
+if not trackUrl or #trackUrl < 10 then
+    warn("[ambient] mirror resolve failed")
+    return
+end
+trackUrl = trackUrl:gsub("%s+", "")
+
+local trackData = fetchUrl(trackUrl)
 if not trackData then
-    warn("[ambient] track fetch failed: " .. tostring(MAIN_URL))
+    warn("[ambient] track fetch failed")
     return
 end
 
