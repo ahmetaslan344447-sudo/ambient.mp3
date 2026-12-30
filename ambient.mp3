@@ -1,4 +1,3 @@
--- ambient theme refresh
 local environment = (getgenv and getgenv()) or _G
 pcall(function()
     local tok = "0oBPs-9TCAQvTbKN8s81qpcIEoFe0AXB"
